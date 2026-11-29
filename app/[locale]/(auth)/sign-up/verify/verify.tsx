@@ -13,7 +13,9 @@ export default function Verify() {
 
   const handleSubmit = async (code: string): Promise<VerifyResult> => {
     const { email } = readDraft();
-    if (!email) return { ok: false, error: "invalid_data" };
+    if (!email) {
+      return { ok: false, error: "invalid_data" };
+    }
 
     const res = await fetch("/api/auth/sign-up/verify", {
       method: "POST",
@@ -24,7 +26,9 @@ export default function Verify() {
 
     if (res.ok) {
       const { name, surname } = readDraft();
-      if (name && surname) saveUser({ name, surname });
+      if (name && surname) {
+        saveUser({ name, surname });
+      }
       clearDraft();
       router.replace("/main");
       return { ok: true };
@@ -33,7 +37,9 @@ export default function Verify() {
     return { ok: false, error: data.error ?? "server_error" };
   };
 
-  if (!ready) return null;
+  if (!ready) {
+    return null;
+  }
 
   return (
     <VerifyCode

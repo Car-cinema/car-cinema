@@ -1,27 +1,6 @@
-import { NextResponse } from "next/server";
+import { handleJson } from "@/server/api/handle-json";
 import { startSignUp } from "@/server/auth/sign-up";
 
-export async function POST(request: Request) {
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "invalid_data" }, { status: 400 });
-  }
-
-  try {
-    const result = await startSignUp(body);
-
-    if (!result.ok) {
-      return NextResponse.json(
-        { error: result.error, retryAfter: result.retryAfter },
-        { status: result.status },
-      );
-    }
-
-    return NextResponse.json({ ok: true });
-  } catch (error) {
-    console.error(error);
-    return NextResponse.json({ error: "server_error" }, { status: 500 });
-  }
+export function POST(request: Request) {
+  return handleJson(request, startSignUp);
 }
