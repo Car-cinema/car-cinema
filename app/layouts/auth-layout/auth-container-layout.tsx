@@ -11,14 +11,18 @@ export function AuthContainer({
   children,
   showBack = true,
   backFallbackHref = "/login",
+  error,
+  loading = false,
 }: {
   title: string;
   buttonText: string;
-  onButtonClick?: () => void;
+  onButtonClick?: (formData: FormData) => void | Promise<void>;
   footer?: React.ReactNode;
   children?: React.ReactNode;
   showBack?: boolean;
   backFallbackHref?: string;
+  error?: string | null;
+  loading?: boolean;
 }) {
   const t = useTranslations();
 
@@ -41,13 +45,20 @@ export function AuthContainer({
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            onButtonClick?.();
+            if (loading) {
+              return;
+            }
+            onButtonClick?.(new FormData(e.currentTarget));
           }}
         >
           {children}
+          {error && (
+            <p className="pt-4 text-sm font-medium text-error-dark">{error}</p>
+          )}
           <div className="pt-10">
             <Button
               type="submit"
+              disabled={loading}
               variant="secondary"
               className="h-17 w-full bg-screen text-lg leading-none tracking-normal text-white hover:bg-screen"
             >

@@ -6,6 +6,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import Providers from "./providers";
 import type { Metadata } from "next";
+import { Toaster } from "@/shared/ui/sonner";
 
 const googleSans = Google_Sans({
   subsets: ["latin"],
@@ -47,6 +48,7 @@ export default async function RootLayout({
         <Providers>
           <NextIntlClientProvider locale={locale} messages={messages}>
             {children}
+            <Toaster position="top-center" />
           </NextIntlClientProvider>
         </Providers>
       </body>

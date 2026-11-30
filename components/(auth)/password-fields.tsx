@@ -4,7 +4,15 @@ import { useTranslations } from "next-intl";
 import { CheckIcon } from "@/shared/icons/check-icon";
 import { XIcon } from "@/shared/icons/x-icon";
 
-export function PasswordFields() {
+export function PasswordFields({
+  passwordInvalid = false,
+  repeatInvalid = false,
+  onChange,
+}: {
+  passwordInvalid?: boolean;
+  repeatInvalid?: boolean;
+  onChange?: (field: "password" | "repeatPassword") => void;
+}) {
   const t = useTranslations();
   const [password, setPassword] = useState("");
 
@@ -18,11 +26,17 @@ export function PasswordFields() {
     <>
       <div className="flex flex-col gap-2">
         <input
+          name="password"
           type="password"
           autoComplete="new-password"
           placeholder={t("create_password")}
+          className="aria-invalid:ring-2 aria-invalid:ring-error-base"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          aria-invalid={passwordInvalid}
+          onChange={(e) => {
+            setPassword(e.target.value);
+            onChange?.("password");
+          }}
         />
 
         {password.length > 0 && (
@@ -38,9 +52,13 @@ export function PasswordFields() {
       </div>
 
       <input
+        name="repeatPassword"
         type="password"
         autoComplete="new-password"
         placeholder={t("repeat_password")}
+        className="aria-invalid:ring-2 aria-invalid:ring-error-base"
+        aria-invalid={repeatInvalid}
+        onChange={() => onChange?.("repeatPassword")}
       />
     </>
   );
